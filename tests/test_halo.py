@@ -232,6 +232,42 @@ def main():
         off = not processes.helpers_usable()
         processes.enable_helpers()
         ok("health: disable and enable switch the flag", off and processes.helpers_usable())
+
+        # which files give each target its context, and what is cached for it
+        def corner(name, x0, y0, size=100.0):
+            return make_source(tmp / "plan" / f"{name}.las", n=500, seed=len(name) + int(x0), extent=(x0, y0, x0 + size, y0 + size))
+        a, b, c, far = corner("a", 0.0, 0.0), corner("b", 105.0, 0.0), corner("c", 210.0, 0.0), corner("far", 5000.0, 0.0)
+        dataset = halo.LasDataset([a, b, c, far], units="metres")
+        extent = lambda source: dataset.file(source).header.extent_xy
+        plan = halo.plan_neighbours(dataset, [a, b], 10.0, lambda source: source.header.extent_xy)
+        ok("plan: the footprint of every file of the dataset, targets or not", set(plan.footprints) == {a, b, c, far} and plan.footprints[a] == extent(a))
+        ok("plan: each target's neighbours within the halo, by path (a, b are 5 m apart; c is 5 m from b; far is far)",
+           plan.neighbours == {a: (b,), b: (a, c)}, str(plan.neighbours))
+        ok("plan: the neighbours are read for the rectangles of the targets that use them, each grown by the halo",
+           plan.requests == {b: {halo.expand_bounds(extent(a), 10.0)}, a: {halo.expand_bounds(extent(b), 10.0)}, c: {halo.expand_bounds(extent(b), 10.0)}}, str(plan.requests))
+        ok("plan: a neighbour of two targets is asked for both rectangles",
+           len(halo.plan_neighbours(dataset, [a, c], 110.0, lambda source: source.header.extent_xy).requests[b]) == 2)
+        none = halo.plan_neighbours(dataset, [a, b], 0.0, lambda source: source.header.extent_xy)
+        ok("plan: no halo, no neighbours and nothing to read", none.neighbours == {a: (), b: ()} and none.requests == {})
+
+        infos = {b: halo.HaloCacheInfo(tmp / "b.bin", 10, density), c: halo.HaloCacheInfo(tmp / "c.bin", 20, None)}
+        got = halo.caches_for_target((c, a, b), infos)
+        ok("caches_for_target: the caches that exist, in the target's neighbour order, density grids kept", got == (infos[c], infos[b]) and got[1].density is density)
+        slim = halo.without_density(got)
+        ok("without_density: only where and how big", [(i.path, i.point_count, i.density) for i in slim] == [(tmp / "c.bin", 20, None), (tmp / "b.bin", 10, None)])
+
+        counted = []
+        real_build = halo.build_halo_caches
+        halo.build_halo_caches = lambda requests, directory, workers: counted.append((len(requests), workers)) or {a: halo.HaloCacheInfo(tmp / "x", 7), b: halo.HaloCacheInfo(tmp / "y", 5)}
+        try:
+            _, text = quiet(lambda: halo.prepare_halo_caches(plan.requests, tmp / "ws", 16))
+            quiet(lambda: halo.prepare_halo_caches(plan.requests, tmp / "ws", 2))
+            quiet(lambda: halo.prepare_halo_caches({a: set()}, tmp / "ws", 16))
+        finally:
+            halo.build_halo_caches = real_build
+        ok("prepare: as many readers as sources, CPUs and the cap of 6 allow, and it says how many points are ready",
+           counted == [(3, 3), (3, 2), (1, 1)] and "Neighbour cache ready: 12 context points." in text, str(counted))
+        ok("prepare: the cap on readers is 6", halo.MAX_PARALLEL_HALO_READERS == 6)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

@@ -19,12 +19,15 @@ from pathlib import Path
 
 import numpy as np
 
-from .las import LasFile
+from .las import LasDataset, LasFile
 from .processes import dead_helper_exit_codes, disable_helpers, helper_processes_work, pool_processes
 from .utils.loggers import log
 
 HALO_CACHE_CHUNK_POINTS = 1_000_000
 HALO_CACHE_BYTES_PER_POINT = 25
+# Concurrent readers while building neighbouring-tile caches. This step is
+# disk-bound and a small share of the run, so it stays at its earlier value.
+MAX_PARALLEL_HALO_READERS = 6
 
 # Scheduling-only point-density grid. While a file is streamed for the
 # neighbour cache its points are also counted on a coarse XY grid, so the
@@ -70,6 +73,77 @@ def expand_bounds(bounds: Bounds, halo: float) -> Bounds:
     """`bounds` grown by `halo` on every side."""
     xmin, ymin, xmax, ymax = bounds
     return (xmin - halo, ymin - halo, xmax + halo, ymax + halo)
+
+
+@dataclass(frozen=True)
+class NeighbourPlan:
+    """Which files give each target its context, and what has to be read from them.
+
+    footprints: the footprint of every file of the dataset (see tiles.footprint_function).
+    neighbours: for each target, the files within the halo of it, sorted by path.
+    requests:   for each such neighbour, the rectangles (the footprints of the targets that use it, grown by the halo)
+        whose points are needed from it.
+    """
+
+    footprints: dict[Path, Bounds]
+    neighbours: dict[Path, tuple[Path, ...]]
+    requests: dict[Path, set[Bounds]]
+
+
+def plan_neighbours(
+    dataset: LasDataset,
+    target_paths: list[Path],
+    halo: float,
+    footprint,
+) -> NeighbourPlan:
+    """Find each target's neighbours among the files of `dataset`. Neighbours give context but are not written unless
+    they are targets too."""
+    footprints = {source.path: footprint(source) for source in dataset.sources}
+    neighbours = {
+        path: tuple(source.path for source in sources)
+        for path, sources in dataset.neighbours(
+            halo, targets=target_paths, footprint=footprint
+        ).items()
+    }
+    requests: dict[Path, set[Bounds]] = {}
+    for target_path in target_paths:
+        expanded = expand_bounds(footprints[target_path], halo)
+        for source in neighbours[target_path]:
+            requests.setdefault(source, set()).add(expanded)
+    return NeighbourPlan(footprints, neighbours, requests)
+
+
+def prepare_halo_caches(
+    requests: dict[Path, set[Bounds]],
+    workspace: Path,
+    cpu_budget: int,
+) -> dict[Path, HaloCacheInfo]:
+    """Build the caches for `requests` in `workspace`, with as many readers as the CPU budget allows."""
+    cache_workers = min(
+        len(requests),
+        MAX_PARALLEL_HALO_READERS,
+        cpu_budget,
+    )
+    caches = build_halo_caches(requests, workspace, cache_workers)
+    cached_points = sum(info.point_count for info in caches.values())
+    log(
+        f"Neighbour cache ready: {cached_points:,} context "
+        "points."
+    )
+    return caches
+
+
+def caches_for_target(
+    sources: tuple[Path, ...],
+    caches: dict[Path, HaloCacheInfo],
+) -> tuple[HaloCacheInfo, ...]:
+    """The caches of a target's neighbours, density grids included (for scheduling)."""
+    return tuple(caches[source] for source in sources if source in caches)
+
+
+def without_density(caches: tuple[HaloCacheInfo, ...]) -> tuple[HaloCacheInfo, ...]:
+    """What a worker needs of each cache: where it is and how big. The density grids stay with the scheduler."""
+    return tuple(HaloCacheInfo(info.path, info.point_count) for info in caches)
 
 
 def create_halo_cache_worker(

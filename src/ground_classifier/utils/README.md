@@ -73,11 +73,11 @@ def main(argv=None):
 
 ## Dependency order
 
-`utils` imports `las`, `fast_ground` and `ptdcore` only. It must not import `pipeline` or the top-level `cli`:
+`utils` imports `las`, `fast_ground` and `ptdcore` only. It must not import `pipeline` or any other module that uses it, nor the top-level `cli`:
 
-`utils` → `fast_ground` → `pipeline` → `cli`
+`utils` → `fast_ground` → (`windows`, `exports`, `window_runner`, `halo`, `processes`, `scheduler`) → `pipeline` → `cli`
 
-(`pipeline` imports `utils.loggers` and `utils.params`; `fast_ground` imports nothing from `utils`.)
+(The modules in the middle import `utils.loggers`, `utils.helpers` and `utils.params`; `fast_ground` imports nothing from `utils`. `scheduler` does not import `pipeline`: `run_batch` hands it the functions that start a file.)
 
 ## Adding a setting
 

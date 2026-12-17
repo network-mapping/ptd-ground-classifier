@@ -2,7 +2,7 @@ PYTHON ?= python3
 VENV   := .venv
 PY     := $(VENV)/bin/python
 
-.PHONY: venv build test regression memory tin dtm dtmdiff anchor las settings reclassify neighbours windows halo validate clean
+.PHONY: venv build test regression memory tin dtm dtmdiff anchor las settings reclassify neighbours windows halo scheduler validate clean
 
 venv:
 	$(PYTHON) -m venv $(VENV)
@@ -50,6 +50,9 @@ windows: build
 
 halo: build
 	$(PY) tests/test_halo.py
+
+scheduler: build
+	$(PY) tests/test_scheduler.py
 
 validate: build
 	$(PY) tests/validation/validate_suite.py

@@ -1,0 +1,2004 @@
+{
+ "helpers_unusable": {
+  "executors": [],
+  "failures": [],
+  "in_process": [
+   {
+    "caches": [],
+    "file": "t0",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "scale": 1.0,
+    "target": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "window_workers": 4
+   },
+   {
+    "caches": [],
+    "file": "t1",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "scale": 1.0,
+    "target": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "window_workers": 4
+   },
+   {
+    "caches": [],
+    "file": "t2",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "scale": 1.0,
+    "target": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "window_workers": 4
+   },
+   {
+    "caches": [],
+    "file": "t3",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "scale": 1.0,
+    "target": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "window_workers": 4
+   }
+  ],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 4/8 logical CPU slots; parallel RAM budget 8.0 GB; currently available 12.0 GB",
+   "Helper processes cannot run on this machine (see the DIAGNOSIS above); classifying files one at a time with multi-threaded windows instead."
+  ],
+  "resources": {
+   "cpu_slots": 4,
+   "files_at_once": 1,
+   "ram_budget_gb": 8.0
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ],
+   [
+    "t1",
+    180.0
+   ],
+   [
+    "t2",
+    180.0
+   ],
+   [
+    "t3",
+    180.0
+   ]
+  ],
+  "submitted": []
+ },
+ "in_process_failure": {
+  "executors": [],
+  "failures": [
+   [
+    "t1",
+    "RuntimeError: in-process boom t1"
+   ]
+  ],
+  "in_process": [
+   {
+    "caches": [],
+    "file": "t0",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "scale": 1.0,
+    "target": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "window_workers": 1
+   },
+   {
+    "caches": [],
+    "file": "t1",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "scale": 1.0,
+    "target": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "window_workers": 1
+   },
+   {
+    "caches": [],
+    "file": "t2",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "scale": 1.0,
+    "target": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "window_workers": 1
+   }
+  ],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 1/8 logical CPU slots; parallel RAM budget 8.0 GB; currently available 12.0 GB",
+   "FAILED t1.las: in-process boom t1"
+  ],
+  "resources": {
+   "cpu_slots": 1,
+   "files_at_once": 1,
+   "ram_budget_gb": 8.0
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ],
+   [
+    "t2",
+    180.0
+   ]
+  ],
+  "submitted": []
+ },
+ "live_ram_guard": {
+  "executors": [
+   6
+  ],
+  "failures": [],
+  "in_process": [],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 8/8 logical CPU slots; parallel RAM budget 8.0 GB; currently available 4.6 GB",
+   "Parallel plan: 8 to 6 file(s) at once, up to 1 window(s) in parallel inside a file; estimated 0.6 GB to 0.6 GB per file (one window) against a 8.0 GB RAM budget and 8 CPU slots.",
+   "Finished t0.las in 3.0 minutes.",
+   "Finished t1.las in 3.0 minutes.",
+   "Finished t2.las in 3.0 minutes.",
+   "Finished t3.las in 3.0 minutes.",
+   "Finished t4.las in 3.0 minutes.",
+   "Finished t5.las in 3.0 minutes.",
+   "Most files running at once: 1. Lowest free RAM seen during the run: 4.6 GB."
+  ],
+  "resources": {
+   "cpu_slots": 8,
+   "files_at_once": 6,
+   "ram_budget_gb": 8.0
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ],
+   [
+    "t1",
+    180.0
+   ],
+   [
+    "t2",
+    180.0
+   ],
+   [
+    "t3",
+    180.0
+   ],
+   [
+    "t4",
+    180.0
+   ],
+   [
+    "t5",
+    180.0
+   ]
+  ],
+  "submitted": [
+   {
+    "caches": [],
+    "file": "t0",
+    "neighbour": [
+     0.087,
+     0.002,
+     399.755,
+     399.991
+    ],
+    "out": "t0_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     0.087,
+     0.002,
+     399.755,
+     399.991
+    ],
+    "threads": 1,
+    "wmem": 268819456
+   },
+   {
+    "caches": [],
+    "file": "t1",
+    "neighbour": [
+     1000.008,
+     0.047,
+     1399.947,
+     399.963
+    ],
+    "out": "t1_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     1000.008,
+     0.047,
+     1399.947,
+     399.963
+    ],
+    "threads": 1,
+    "wmem": 268819456
+   },
+   {
+    "caches": [],
+    "file": "t2",
+    "neighbour": [
+     2000.191,
+     0.004,
+     2399.8,
+     399.939
+    ],
+    "out": "t2_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     2000.191,
+     0.004,
+     2399.8,
+     399.939
+    ],
+    "threads": 1,
+    "wmem": 268819456
+   },
+   {
+    "caches": [],
+    "file": "t3",
+    "neighbour": [
+     3000.256,
+     0.002,
+     3399.992,
+     399.974
+    ],
+    "out": "t3_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     3000.256,
+     0.002,
+     3399.992,
+     399.974
+    ],
+    "threads": 1,
+    "wmem": 268819456
+   },
+   {
+    "caches": [],
+    "file": "t4",
+    "neighbour": [
+     4000.032,
+     0.051,
+     4399.938,
+     399.883
+    ],
+    "out": "t4_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     4000.032,
+     0.051,
+     4399.938,
+     399.883
+    ],
+    "threads": 1,
+    "wmem": 268819456
+   },
+   {
+    "caches": [],
+    "file": "t5",
+    "neighbour": [
+     5000.003,
+     0.017,
+     5399.912,
+     399.743
+    ],
+    "out": "t5_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     5000.003,
+     0.017,
+     5399.912,
+     399.743
+    ],
+    "threads": 1,
+    "wmem": 268819456
+   }
+  ]
+ },
+ "mixed_sizes": {
+  "executors": [
+   2
+  ],
+  "failures": [],
+  "in_process": [],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 8/8 logical CPU slots; parallel RAM budget 1.5 GB; currently available 12.0 GB",
+   "Parallel plan: 1 to 2 file(s) at once, up to 8 window(s) in parallel inside a file; estimated 0.6 GB to 0.6 GB per file (one window) against a 1.5 GB RAM budget and 8 CPU slots.",
+   "  1 large file(s) will run one at a time with their windows in parallel; the rest share the machine.",
+   "  RAM is the limit: more would run at once with a larger RAM budget. If this machine is dedicated to the run, ram_limit_gb in the performance section of the config file raises it (4 GB of free RAM is always kept spare).",
+   "Finished a.las in 2.0 minutes.",
+   "Finished b.las in 2.0 minutes.",
+   "Finished c.las in 2.0 minutes.",
+   "Finished d.las in 2.0 minutes.",
+   "Finished e.las in 2.0 minutes.",
+   "Finished f.las in 2.0 minutes.",
+   "Most files running at once: 2. Lowest free RAM seen during the run: 12.0 GB."
+  ],
+  "resources": {
+   "cpu_slots": 8,
+   "files_at_once": 2,
+   "ram_budget_gb": 1.5
+  },
+  "results": [
+   [
+    "a",
+    120.0
+   ],
+   [
+    "b",
+    120.0
+   ],
+   [
+    "c",
+    120.0
+   ],
+   [
+    "d",
+    120.0
+   ],
+   [
+    "e",
+    120.0
+   ],
+   [
+    "f",
+    120.0
+   ]
+  ],
+  "submitted": [
+   {
+    "caches": [],
+    "file": "e",
+    "neighbour": [
+     30000.196,
+     0.024,
+     31499.998,
+     1499.938
+    ],
+    "out": "e_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     30000.196,
+     0.024,
+     31499.998,
+     1499.938
+    ],
+    "threads": 8,
+    "wmem": 1610612736
+   },
+   {
+    "caches": [],
+    "file": "c",
+    "neighbour": [
+     9000.004,
+     0.001,
+     9899.963,
+     899.985
+    ],
+    "out": "c_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     9000.004,
+     0.001,
+     9899.963,
+     899.985
+    ],
+    "threads": 4,
+    "wmem": 1078861824
+   },
+   {
+    "caches": [],
+    "file": "a",
+    "neighbour": [
+     0.576,
+     0.071,
+     1999.622,
+     299.972
+    ],
+    "out": "a_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     0.576,
+     0.071,
+     1999.622,
+     299.972
+    ],
+    "threads": 4,
+    "wmem": 1074765824
+   },
+   {
+    "caches": [],
+    "file": "f",
+    "neighbour": [
+     40000.648,
+     0.061,
+     40249.363,
+     249.22
+    ],
+    "out": "f_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     40000.648,
+     0.061,
+     40249.363,
+     249.22
+    ],
+    "threads": 1,
+    "wmem": 268486656
+   },
+   {
+    "caches": [],
+    "file": "b",
+    "neighbour": [
+     5000.14,
+     0.262,
+     5199.292,
+     198.868
+    ],
+    "out": "b_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     5000.14,
+     0.262,
+     5199.292,
+     198.868
+    ],
+    "threads": 1,
+    "wmem": 268467456
+   },
+   {
+    "caches": [],
+    "file": "d",
+    "neighbour": [
+     20000.883,
+     0.319,
+     20099.986,
+     99.884
+    ],
+    "out": "d_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     20000.883,
+     0.319,
+     20099.986,
+     99.884
+    ],
+    "threads": 1,
+    "wmem": 268454656
+   }
+  ]
+ },
+ "neighbours": {
+  "executors": [
+   3
+  ],
+  "failures": [],
+  "in_process": [],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 3/8 logical CPU slots; parallel RAM budget 4.0 GB; currently available 12.0 GB",
+   "Preparing 10 m-equivalent neighbouring-tile context from 3 source file(s) with 3 worker(s)...",
+   "Neighbour cache ready: 542 context points.",
+   "Parallel plan: 3 file(s) at once, up to 1 window(s) in parallel inside a file; estimated 0.6 GB to 0.6 GB per file (one window) against a 4.0 GB RAM budget and 3 CPU slots.",
+   "Finished n0.las in 3.0 minutes.",
+   "Finished n1.las in 3.0 minutes.",
+   "Finished n2.las in 3.0 minutes.",
+   "Most files running at once: 3. Lowest free RAM seen during the run: 12.0 GB."
+  ],
+  "resources": {
+   "cpu_slots": 3,
+   "files_at_once": 3,
+   "ram_budget_gb": 4.0
+  },
+  "results": [
+   [
+    "n0",
+    180.0
+   ],
+   [
+    "n1",
+    180.0
+   ],
+   [
+    "n2",
+    180.0
+   ]
+  ],
+  "submitted": [
+   {
+    "caches": [
+     [
+      "halo_000000.bin",
+      110,
+      true
+     ],
+     [
+      "halo_000002.bin",
+      135,
+      true
+     ]
+    ],
+    "file": "n1",
+    "neighbour": [
+     105.019,
+     0.015,
+     204.992,
+     99.994
+    ],
+    "out": "n1_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     105.019,
+     0.015,
+     204.992,
+     99.994
+    ],
+    "threads": 1,
+    "wmem": 268643136
+   },
+   {
+    "caches": [
+     [
+      "halo_000001.bin",
+      297,
+      true
+     ]
+    ],
+    "file": "n2",
+    "neighbour": [
+     210.024,
+     0.023,
+     309.947,
+     99.97
+    ],
+    "out": "n2_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     210.024,
+     0.023,
+     309.947,
+     99.97
+    ],
+    "threads": 1,
+    "wmem": 268607424
+   },
+   {
+    "caches": [
+     [
+      "halo_000001.bin",
+      297,
+      true
+     ]
+    ],
+    "file": "n0",
+    "neighbour": [
+     0.042,
+     0.013,
+     99.93,
+     99.945
+    ],
+    "out": "n0_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     0.042,
+     0.013,
+     99.93,
+     99.945
+    ],
+    "threads": 1,
+    "wmem": 268577984
+   }
+  ]
+ },
+ "no_auto_parallel": {
+  "executors": [],
+  "failures": [],
+  "in_process": [
+   {
+    "caches": [],
+    "file": "t0",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "scale": 1.0,
+    "target": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "window_workers": 1
+   },
+   {
+    "caches": [],
+    "file": "t1",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "scale": 1.0,
+    "target": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "window_workers": 1
+   },
+   {
+    "caches": [],
+    "file": "t2",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "scale": 1.0,
+    "target": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "window_workers": 1
+   },
+   {
+    "caches": [],
+    "file": "t3",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "scale": 1.0,
+    "target": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "window_workers": 1
+   }
+  ],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 4/8 logical CPU slots; parallel RAM budget 8.0 GB; currently available 12.0 GB"
+  ],
+  "resources": {
+   "cpu_slots": 4,
+   "files_at_once": 1,
+   "ram_budget_gb": 8.0
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ],
+   [
+    "t1",
+    180.0
+   ],
+   [
+    "t2",
+    180.0
+   ],
+   [
+    "t3",
+    180.0
+   ]
+  ],
+  "submitted": []
+ },
+ "one_cpu": {
+  "executors": [],
+  "failures": [],
+  "in_process": [
+   {
+    "caches": [],
+    "file": "t0",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "scale": 1.0,
+    "target": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "window_workers": 1
+   },
+   {
+    "caches": [],
+    "file": "t1",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "scale": 1.0,
+    "target": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "window_workers": 1
+   },
+   {
+    "caches": [],
+    "file": "t2",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "scale": 1.0,
+    "target": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "window_workers": 1
+   },
+   {
+    "caches": [],
+    "file": "t3",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "scale": 1.0,
+    "target": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "window_workers": 1
+   }
+  ],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 1/8 logical CPU slots; parallel RAM budget 8.0 GB; currently available 12.0 GB"
+  ],
+  "resources": {
+   "cpu_slots": 1,
+   "files_at_once": 1,
+   "ram_budget_gb": 8.0
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ],
+   [
+    "t1",
+    180.0
+   ],
+   [
+    "t2",
+    180.0
+   ],
+   [
+    "t3",
+    180.0
+   ]
+  ],
+  "submitted": []
+ },
+ "pool_breaks": {
+  "executors": [
+   4
+  ],
+  "failures": [],
+  "in_process": [
+   {
+    "caches": [],
+    "file": "t2",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "scale": 1.0,
+    "target": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "window_workers": 4
+   },
+   {
+    "caches": [],
+    "file": "t3",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "scale": 1.0,
+    "target": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "window_workers": 4
+   },
+   {
+    "caches": [],
+    "file": "t4",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     4000.032,
+     0.086,
+     4399.762,
+     399.938
+    ],
+    "scale": 1.0,
+    "target": [
+     4000.032,
+     0.086,
+     4399.762,
+     399.938
+    ],
+    "window_workers": 4
+   },
+   {
+    "caches": [],
+    "file": "t5",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     5000.124,
+     0.003,
+     5399.64,
+     399.912
+    ],
+    "scale": 1.0,
+    "target": [
+     5000.124,
+     0.003,
+     5399.64,
+     399.912
+    ],
+    "window_workers": 4
+   }
+  ],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 4/8 logical CPU slots; parallel RAM budget 8.0 GB; currently available 12.0 GB",
+   "Parallel plan: 4 file(s) at once, up to 1 window(s) in parallel inside a file; estimated 0.6 GB to 0.6 GB per file (one window) against a 8.0 GB RAM budget and 4 CPU slots.",
+   "Finished t0.las in 3.0 minutes.",
+   "Finished t1.las in 3.0 minutes.",
+   "Most files running at once: 3. Lowest free RAM seen during the run: 12.0 GB.",
+   "WARNING: a helper process died during classification; 4 file(s) were left unfinished. The operating system reported no exit code. Finishing them one at a time in the main process (slower, identical results). If the run stops again, the last file named below is the one being processed."
+  ],
+  "resources": {
+   "cpu_slots": 4,
+   "files_at_once": 4,
+   "ram_budget_gb": 8.0
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ],
+   [
+    "t1",
+    180.0
+   ],
+   [
+    "t2",
+    180.0
+   ],
+   [
+    "t3",
+    180.0
+   ],
+   [
+    "t4",
+    180.0
+   ],
+   [
+    "t5",
+    180.0
+   ]
+  ],
+  "submitted": [
+   {
+    "caches": [],
+    "file": "t0",
+    "neighbour": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "out": "t0_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   },
+   {
+    "caches": [],
+    "file": "t1",
+    "neighbour": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "out": "t1_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   }
+  ]
+ },
+ "pool_breaks_late_failure": {
+  "executors": [
+   4
+  ],
+  "failures": [
+   [
+    "t4",
+    "RuntimeError: in-process boom t4"
+   ]
+  ],
+  "in_process": [
+   {
+    "caches": [],
+    "file": "t1",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "scale": 1.0,
+    "target": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "window_workers": 4
+   },
+   {
+    "caches": [],
+    "file": "t2",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "scale": 1.0,
+    "target": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "window_workers": 4
+   },
+   {
+    "caches": [],
+    "file": "t3",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "scale": 1.0,
+    "target": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "window_workers": 4
+   },
+   {
+    "caches": [],
+    "file": "t4",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     4000.032,
+     0.086,
+     4399.762,
+     399.938
+    ],
+    "scale": 1.0,
+    "target": [
+     4000.032,
+     0.086,
+     4399.762,
+     399.938
+    ],
+    "window_workers": 4
+   },
+   {
+    "caches": [],
+    "file": "t5",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     5000.124,
+     0.003,
+     5399.64,
+     399.912
+    ],
+    "scale": 1.0,
+    "target": [
+     5000.124,
+     0.003,
+     5399.64,
+     399.912
+    ],
+    "window_workers": 4
+   }
+  ],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 4/8 logical CPU slots; parallel RAM budget 8.0 GB; currently available 12.0 GB",
+   "Parallel plan: 4 file(s) at once, up to 1 window(s) in parallel inside a file; estimated 0.6 GB to 0.6 GB per file (one window) against a 8.0 GB RAM budget and 4 CPU slots.",
+   "Finished t0.las in 3.0 minutes.",
+   "Most files running at once: 2. Lowest free RAM seen during the run: 12.0 GB.",
+   "WARNING: a helper process died during classification; 5 file(s) were left unfinished. The operating system reported no exit code. Finishing them one at a time in the main process (slower, identical results). If the run stops again, the last file named below is the one being processed.",
+   "FAILED t4.las: in-process boom t4"
+  ],
+  "resources": {
+   "cpu_slots": 4,
+   "files_at_once": 4,
+   "ram_budget_gb": 8.0
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ],
+   [
+    "t1",
+    180.0
+   ],
+   [
+    "t2",
+    180.0
+   ],
+   [
+    "t3",
+    180.0
+   ],
+   [
+    "t5",
+    180.0
+   ]
+  ],
+  "submitted": [
+   {
+    "caches": [],
+    "file": "t0",
+    "neighbour": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "out": "t0_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   }
+  ]
+ },
+ "ram_limited": {
+  "executors": [],
+  "failures": [],
+  "in_process": [
+   {
+    "caches": [],
+    "file": "t0",
+    "memory_budget": 734003200,
+    "neighbour": [
+     0.087,
+     0.002,
+     399.975,
+     399.991
+    ],
+    "scale": 1.0,
+    "target": [
+     0.087,
+     0.002,
+     399.975,
+     399.991
+    ],
+    "window_workers": 8
+   },
+   {
+    "caches": [],
+    "file": "t1",
+    "memory_budget": 734003200,
+    "neighbour": [
+     1000.008,
+     0.106,
+     1399.963,
+     399.957
+    ],
+    "scale": 1.0,
+    "target": [
+     1000.008,
+     0.106,
+     1399.963,
+     399.957
+    ],
+    "window_workers": 8
+   },
+   {
+    "caches": [],
+    "file": "t2",
+    "memory_budget": 734003200,
+    "neighbour": [
+     2000.004,
+     0.07,
+     2399.8,
+     399.939
+    ],
+    "scale": 1.0,
+    "target": [
+     2000.004,
+     0.07,
+     2399.8,
+     399.939
+    ],
+    "window_workers": 8
+   },
+   {
+    "caches": [],
+    "file": "t3",
+    "memory_budget": 734003200,
+    "neighbour": [
+     3000.002,
+     0.058,
+     3399.992,
+     399.974
+    ],
+    "scale": 1.0,
+    "target": [
+     3000.002,
+     0.058,
+     3399.992,
+     399.974
+    ],
+    "window_workers": 8
+   },
+   {
+    "caches": [],
+    "file": "t4",
+    "memory_budget": 734003200,
+    "neighbour": [
+     4000.032,
+     0.01,
+     4399.938,
+     399.962
+    ],
+    "scale": 1.0,
+    "target": [
+     4000.032,
+     0.01,
+     4399.938,
+     399.962
+    ],
+    "window_workers": 8
+   }
+  ],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 8/8 logical CPU slots; parallel RAM budget 0.7 GB; currently available 12.0 GB"
+  ],
+  "resources": {
+   "cpu_slots": 8,
+   "files_at_once": 1,
+   "ram_budget_gb": 0.7
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ],
+   [
+    "t1",
+    180.0
+   ],
+   [
+    "t2",
+    180.0
+   ],
+   [
+    "t3",
+    180.0
+   ],
+   [
+    "t4",
+    180.0
+   ]
+  ],
+  "submitted": []
+ },
+ "ram_limited_typical": {
+  "executors": [
+   2
+  ],
+  "failures": [],
+  "in_process": [],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 16/8 logical CPU slots; parallel RAM budget 1.5 GB; currently available 12.0 GB",
+   "Parallel plan: 2 file(s) at once, up to 1 window(s) in parallel inside a file; estimated 0.6 GB to 0.6 GB per file (one window) against a 1.5 GB RAM budget and 16 CPU slots.",
+   "  RAM is the limit: more would run at once with a larger RAM budget. If this machine is dedicated to the run, ram_limit_gb in the performance section of the config file raises it (4 GB of free RAM is always kept spare).",
+   "Finished t0.las in 3.0 minutes.",
+   "Finished t1.las in 3.0 minutes.",
+   "Finished t2.las in 3.0 minutes.",
+   "Finished t3.las in 3.0 minutes.",
+   "Finished t4.las in 3.0 minutes.",
+   "Finished t5.las in 3.0 minutes.",
+   "Finished t6.las in 3.0 minutes.",
+   "Finished t7.las in 3.0 minutes.",
+   "Most files running at once: 2. Lowest free RAM seen during the run: 12.0 GB."
+  ],
+  "resources": {
+   "cpu_slots": 16,
+   "files_at_once": 2,
+   "ram_budget_gb": 1.5
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ],
+   [
+    "t1",
+    180.0
+   ],
+   [
+    "t2",
+    180.0
+   ],
+   [
+    "t3",
+    180.0
+   ],
+   [
+    "t4",
+    180.0
+   ],
+   [
+    "t5",
+    180.0
+   ],
+   [
+    "t6",
+    180.0
+   ],
+   [
+    "t7",
+    180.0
+   ]
+  ],
+  "submitted": [
+   {
+    "caches": [],
+    "file": "t0",
+    "neighbour": [
+     0.303,
+     0.065,
+     299.758,
+     299.816
+    ],
+    "out": "t0_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     0.303,
+     0.065,
+     299.758,
+     299.816
+    ],
+    "threads": 1,
+    "wmem": 268563456
+   },
+   {
+    "caches": [],
+    "file": "t1",
+    "neighbour": [
+     1000.006,
+     0.164,
+     1299.96,
+     299.685
+    ],
+    "out": "t1_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     1000.006,
+     0.164,
+     1299.96,
+     299.685
+    ],
+    "threads": 1,
+    "wmem": 268563456
+   },
+   {
+    "caches": [],
+    "file": "t2",
+    "neighbour": [
+     2000.418,
+     0.143,
+     2299.85,
+     299.794
+    ],
+    "out": "t2_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     2000.418,
+     0.143,
+     2299.85,
+     299.794
+    ],
+    "threads": 1,
+    "wmem": 268563456
+   },
+   {
+    "caches": [],
+    "file": "t3",
+    "neighbour": [
+     3000.192,
+     0.223,
+     3299.909,
+     299.943
+    ],
+    "out": "t3_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     3000.192,
+     0.223,
+     3299.909,
+     299.943
+    ],
+    "threads": 1,
+    "wmem": 268563456
+   },
+   {
+    "caches": [],
+    "file": "t4",
+    "neighbour": [
+     4000.024,
+     0.134,
+     4299.822,
+     299.866
+    ],
+    "out": "t4_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     4000.024,
+     0.134,
+     4299.822,
+     299.866
+    ],
+    "threads": 1,
+    "wmem": 268563456
+   },
+   {
+    "caches": [],
+    "file": "t5",
+    "neighbour": [
+     5000.093,
+     0.002,
+     5299.715,
+     299.73
+    ],
+    "out": "t5_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     5000.093,
+     0.002,
+     5299.715,
+     299.73
+    ],
+    "threads": 1,
+    "wmem": 268563456
+   },
+   {
+    "caches": [],
+    "file": "t6",
+    "neighbour": [
+     6000.009,
+     0.087,
+     6299.859,
+     299.941
+    ],
+    "out": "t6_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     6000.009,
+     0.087,
+     6299.859,
+     299.941
+    ],
+    "threads": 1,
+    "wmem": 268563456
+   },
+   {
+    "caches": [],
+    "file": "t7",
+    "neighbour": [
+     7000.03,
+     0.358,
+     7299.984,
+     299.989
+    ],
+    "out": "t7_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     7000.03,
+     0.358,
+     7299.984,
+     299.989
+    ],
+    "threads": 1,
+    "wmem": 268563456
+   }
+  ]
+ },
+ "single_file": {
+  "executors": [],
+  "failures": [],
+  "in_process": [
+   {
+    "caches": [],
+    "file": "t0",
+    "memory_budget": 8589934592,
+    "neighbour": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "scale": 1.0,
+    "target": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "window_workers": 4
+   }
+  ],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 4/8 logical CPU slots; parallel RAM budget 8.0 GB; currently available 12.0 GB"
+  ],
+  "resources": {
+   "cpu_slots": 4,
+   "files_at_once": 1,
+   "ram_budget_gb": 8.0
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ]
+  ],
+  "submitted": []
+ },
+ "small_many": {
+  "executors": [
+   4
+  ],
+  "failures": [],
+  "in_process": [],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 4/8 logical CPU slots; parallel RAM budget 4.0 GB; currently available 12.0 GB",
+   "Parallel plan: 4 file(s) at once, up to 1 window(s) in parallel inside a file; estimated 0.6 GB to 0.6 GB per file (one window) against a 4.0 GB RAM budget and 4 CPU slots.",
+   "Finished t0.las in 3.0 minutes.",
+   "Finished t1.las in 3.0 minutes.",
+   "Finished t2.las in 3.0 minutes.",
+   "Finished t3.las in 3.0 minutes.",
+   "Finished t4.las in 3.0 minutes.",
+   "Finished t5.las in 3.0 minutes.",
+   "Most files running at once: 4. Lowest free RAM seen during the run: 12.0 GB."
+  ],
+  "resources": {
+   "cpu_slots": 4,
+   "files_at_once": 4,
+   "ram_budget_gb": 4.0
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ],
+   [
+    "t1",
+    180.0
+   ],
+   [
+    "t2",
+    180.0
+   ],
+   [
+    "t3",
+    180.0
+   ],
+   [
+    "t4",
+    180.0
+   ],
+   [
+    "t5",
+    180.0
+   ]
+  ],
+  "submitted": [
+   {
+    "caches": [],
+    "file": "t0",
+    "neighbour": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "out": "t0_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   },
+   {
+    "caches": [],
+    "file": "t1",
+    "neighbour": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "out": "t1_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   },
+   {
+    "caches": [],
+    "file": "t2",
+    "neighbour": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "out": "t2_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   },
+   {
+    "caches": [],
+    "file": "t3",
+    "neighbour": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "out": "t3_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   },
+   {
+    "caches": [],
+    "file": "t4",
+    "neighbour": [
+     4000.032,
+     0.086,
+     4399.762,
+     399.938
+    ],
+    "out": "t4_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     4000.032,
+     0.086,
+     4399.762,
+     399.938
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   },
+   {
+    "caches": [],
+    "file": "t5",
+    "neighbour": [
+     5000.124,
+     0.003,
+     5399.64,
+     399.912
+    ],
+    "out": "t5_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     5000.124,
+     0.003,
+     5399.64,
+     399.912
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   }
+  ]
+ },
+ "worker_failures": {
+  "executors": [
+   4
+  ],
+  "failures": [
+   [
+    "t1",
+    "RuntimeError: boom t1"
+   ],
+   [
+    "t3",
+    "RuntimeError: boom t3"
+   ]
+  ],
+  "in_process": [],
+  "log": [
+   "Unit mode: this run's input is metres (from CRS metadata, the config file or --units). Classification geometry is normalized to metres in memory; LAS XYZ is never rewritten. Output vegetation: class 3 <=0.5 m, class 4 0.5-3 m, class 5 >=3 m (see the hag section of the config file).",
+   "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
+   "Engine settings (metres): all defaults (see the engine section of the config file)",
+   "Resource guard: 4/8 logical CPU slots; parallel RAM budget 8.0 GB; currently available 12.0 GB",
+   "Parallel plan: 4 file(s) at once, up to 1 window(s) in parallel inside a file; estimated 0.6 GB to 0.6 GB per file (one window) against a 8.0 GB RAM budget and 4 CPU slots.",
+   "FAILED t1.las: boom t1",
+   "FAILED t3.las: boom t3",
+   "Finished t0.las in 3.0 minutes.",
+   "Finished t2.las in 3.0 minutes.",
+   "Finished t4.las in 3.0 minutes.",
+   "Most files running at once: 4. Lowest free RAM seen during the run: 12.0 GB."
+  ],
+  "resources": {
+   "cpu_slots": 4,
+   "files_at_once": 4,
+   "ram_budget_gb": 8.0
+  },
+  "results": [
+   [
+    "t0",
+    180.0
+   ],
+   [
+    "t2",
+    180.0
+   ],
+   [
+    "t4",
+    180.0
+   ]
+  ],
+  "submitted": [
+   {
+    "caches": [],
+    "file": "t0",
+    "neighbour": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "out": "t0_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     0.087,
+     0.745,
+     399.677,
+     399.755
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   },
+   {
+    "caches": [],
+    "file": "t1",
+    "neighbour": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "out": "t1_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     1000.008,
+     0.068,
+     1399.947,
+     399.85
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   },
+   {
+    "caches": [],
+    "file": "t2",
+    "neighbour": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "out": "t2_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     2000.191,
+     0.196,
+     2399.8,
+     399.584
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   },
+   {
+    "caches": [],
+    "file": "t3",
+    "neighbour": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "out": "t3_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     3000.256,
+     0.297,
+     3399.879,
+     399.992
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   },
+   {
+    "caches": [],
+    "file": "t4",
+    "neighbour": [
+     4000.032,
+     0.086,
+     4399.762,
+     399.938
+    ],
+    "out": "t4_AdaptiveGround.laz",
+    "same_settings": true,
+    "scale": 1.0,
+    "target": [
+     4000.032,
+     0.086,
+     4399.762,
+     399.938
+    ],
+    "threads": 1,
+    "wmem": 268627456
+   }
+  ]
+ }
+}
