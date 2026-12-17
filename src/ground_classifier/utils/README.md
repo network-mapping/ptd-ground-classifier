@@ -44,7 +44,7 @@ One YAML file; each top-level key is a section, and its keys are the fields of t
 | `input_config`, `windows_config`, `performance_config`, `dtm_config`, `hag_config`, `engine_config`, `feature_codes_config` | config file | One per section above (`feature_codes` holds the LAS classification codes). |
 | `engine_settings` | `engine_config` + CLI | The `fast_ground.Settings` that `engine_config` makes; `--anchor-seeds` is applied here. |
 
-`Config.run_settings()` builds a `RunSettings` (defined in `params.py`): the one frozen, picklable object the pipeline takes. It holds the engine settings, HAG bands, feature codes, neighbour halo, TIN and DTM export settings and the window size and overlap, merged from the config file and the command line. `pipeline.configure_run(settings)` applies it in each process, because spawned workers do not inherit the parent's module state. Tests build `RunSettings(...)` directly instead of patching pipeline constants.
+`Config.run_settings()` builds a `RunSettings` (defined in `params.py`): the one frozen, picklable object the pipeline takes. It holds the engine settings, HAG bands, feature codes, neighbour halo, TIN and DTM export settings and the window size and overlap, merged from the config file and the command line. It is passed down as an argument (`run_batch`, `classify_file`, `classify_file_worker`, the window runner and exports), never held as module state, so a spawned worker receives exactly what the main process had. Tests build `RunSettings(...)` directly instead of patching pipeline constants.
 
 `Config.units`, `.workers`, `.ram_limit_gb` and `.dtm_cell` give the effective value: **a command line option, when given, wins over the config file**. `Config.as_dict()` is the `config` block of the manifest (`config_file`, then the file's values).
 
@@ -69,11 +69,11 @@ def main(argv=None):
 
 ## Logging
 
-`log()` is not the standard `logging` module on purpose. `pipeline` captures each window's messages in a buffer and replays them in order, and sets a `[file] ` prefix per file. `ProcessPoolExecutor` workers are spawned, so `pipeline.configure_*()` re-applies state in each worker. Replacing `log()` needs a spawn-safe worker initializer and changes the console output; do that as a separate change.
+`log()` is not the standard `logging` module on purpose. `pipeline` captures each window's messages in a buffer and replays them in order, and sets a `[file] ` prefix per file. `ProcessPoolExecutor` workers are spawned, so a worker sets its own `[file] ` prefix (`pipeline.configure_runtime`) and receives its settings as an argument. Replacing `log()` needs a spawn-safe worker initializer and changes the console output; do that as a separate change.
 
 ## Dependency order
 
-`utils` imports `las`, `fast_ground` and `ptdcore` only. It must not import `pipeline` or any other module that uses it, nor the top-level `cli`:
+`utils` imports `las`, `fast_ground`, `feature_codes` and `ptdcore` only. It must not import `pipeline` or any other module that uses it, nor the top-level `cli`:
 
 `utils` → `fast_ground` → (`windows`, `exports`, `window_runner`, `halo`, `processes`, `scheduler`) → `pipeline` → `cli`
 

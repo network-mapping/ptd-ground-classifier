@@ -365,10 +365,10 @@ class EngineParam:
 
 @dc.dataclass(frozen=True)
 class RunSettings:
-    """Everything a run hands to the pipeline, as one picklable object: `Config.run_settings()` builds it, and
-    `pipeline.configure_run` applies it in each process (the main one and every spawned worker, which do not inherit
-    the parent's module state). Tests build it directly. Adding a setting means a field here and a line in
-    `configure_run`, not another argument to `run_batch` and `classify_file_worker`."""
+    """Everything a run hands to the pipeline, as one picklable object: `Config.run_settings()` builds it and it is
+    passed down as an argument (`run_batch`, `classify_file`, `classify_file_worker`, the window runner, the exports),
+    never kept as module state, so a spawned worker gets exactly what the main process had. Tests build it directly.
+    Adding a setting means a field here and, where it is used, reading it from the `settings` that is already there."""
     engine: fast_ground.Settings = dc.field(default_factory=fast_ground.Settings)   # metres
     hag_bands: tuple[float, float, float] = (DEFAULT_LOW_VEG_MAX, DEFAULT_MEDIUM_VEG_MAX, DEFAULT_HIGH_VEG_MAX)   # metres
     feature_codes: FeatureCodes = dc.field(default_factory=lambda: FeatureCodesParam().feature_codes())

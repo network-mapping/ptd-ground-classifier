@@ -347,7 +347,7 @@ def build_halo_caches(
     caches: dict[Path, HaloCacheInfo] = {}
     workers = max(1, min(worker_count, len(jobs)))
     log(
-        f"Preparing 10 m-equivalent neighbouring-tile context from "
+        f"Preparing neighbouring-tile context from "
         f"{len(jobs)} source file(s) with {workers} worker(s)..."
     )
 

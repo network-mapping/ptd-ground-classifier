@@ -133,6 +133,9 @@ SCENARIOS = {
 }
 
 
+SETTINGS_SEEN = []  # for each in-process classification of run_scenario: was it given the run's settings object?
+
+
 def normalise(lines):
     """Files that finish together are reported in the order of a set of futures, which is arbitrary: sort each run."""
     out, run = [], []
@@ -186,8 +189,9 @@ def run_scenario(name, scn, root):
             raise RuntimeError(f"boom {stem}")
         return FakeResult(stem)
 
-    def classify(source, output_path, window_workers=1, memory_budget=None, neighbour_caches=(), target_bounds=None, neighbour_bounds=None, input_unit_scale=None):
+    def classify(source, output_path, settings_, window_workers=1, memory_budget=None, neighbour_caches=(), target_bounds=None, neighbour_bounds=None, input_unit_scale=None):
         stem = source.path.stem
+        SETTINGS_SEEN.append(settings_ is settings)
         events["here"].append({"file": stem, **describe(neighbour_caches, target_bounds, neighbour_bounds), "scale": input_unit_scale,
                                "window_workers": window_workers, "memory_budget": memory_budget})
         if stem in scn.get("fail_in_process", ()):
@@ -545,6 +549,7 @@ def main():
             differing = [k for k in expected if record.get(k) != expected[k]]
             ok(f"run_batch [{name}]: the log, every submission, every in-process run and the results are as the first implementation's", not differing, str(differing))
         ok("run_batch: the golden file covers exactly these scenarios", set(golden) == set(SCENARIOS))
+        ok("run_batch: every in-process classification was given the run's own settings object", len(SETTINGS_SEEN) >= 14 and all(SETTINGS_SEEN), str(len(SETTINGS_SEEN)))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

@@ -1,7 +1,9 @@
-"""Checks of RunSettings and how the pipeline applies it: defaults, pickling, configure_run(), the unit-dependent settings
-and the window layout, and that spawned workers receive non-default settings. usage: python tests/test_run_settings.py"""
+"""Checks of RunSettings and how the pipeline applies it: defaults, pickling, that settings are arguments and not module
+state, the unit-dependent settings and the window layout, and that spawned workers receive non-default settings.
+usage: python tests/test_run_settings.py"""
 import contextlib
 import dataclasses
+import inspect
 import io
 import json
 import multiprocessing
@@ -98,27 +100,25 @@ def main():
        "windows:\n" in text and "block_size: 5000.0" in text and "block_overlap: 80.0" in text and "Keep it larger than engine.max_building_size" in text)
     ok("manifest: the windows are recorded", load("windows:\n  block_size: 250\n").as_dict()["windows"] == {"block_size_m": 250.0, "block_overlap_m": 80.0})
 
-    # configure_run applies every field, and the defaults put everything back
-    try:
-        pipeline.configure_run(custom)
-        ok("configure_run: the pipeline now holds exactly the settings it was given, so every field is applied", pipeline.RUN_SETTINGS is custom)
-        ok("configure_run: and what the windows and exports read from it is what was set",
-           (pipeline.RUN_SETTINGS.block_size, pipeline.RUN_SETTINGS.block_overlap, pipeline.RUN_SETTINGS.tin_export_dir, pipeline.RUN_SETTINGS.dtm_cell)
-           == (150.0, 40.0, Path("/tmp/tin"), 6.0))
-        ok("tiles: the halo is in the input unit (25 m of feet), and the nominal tile is 1500 ft",
-           abs(halo_in_input_units(25.0, FEET) - 25.0 / FEET) < 1e-9 and nominal_tile_size(FEET) == 1500.0, f"{halo_in_input_units(25.0, FEET):.3f}")
-        ok("tiles: metres: the halo is 25 and the nominal tile 500", halo_in_input_units(25.0, 1.0) == 25.0 and nominal_tile_size(1.0) == 500.0)
-        ok("tiles: a halo of 0 stays 0", halo_in_input_units(0.0, 1.0) == 0.0)
+    # settings are arguments, not module state
+    parameters = inspect.signature(pipeline.classify_file).parameters
+    ok("settings: the pipeline holds no settings of its own (no module global, no configure_run), so a worker cannot see another run's",
+       not hasattr(pipeline, "RUN_SETTINGS") and not hasattr(pipeline, "configure_run"))
+    ok("settings: classify_file requires them (no default to fall back on)", "settings" in parameters and parameters["settings"].default is inspect.Parameter.empty)
+    ok("settings: ... as do the worker and run_batch", all("settings" in inspect.signature(f).parameters and inspect.signature(f).parameters["settings"].default is inspect.Parameter.empty
+                                                          for f in (pipeline.classify_file_worker, pipeline.run_batch)))
+    ok("tiles: the halo is in the input unit (25 m of feet), and the nominal tile is 1500 ft",
+       abs(halo_in_input_units(25.0, FEET) - 25.0 / FEET) < 1e-9 and nominal_tile_size(FEET) == 1500.0, f"{halo_in_input_units(25.0, FEET):.3f}")
+    ok("tiles: metres: the halo is 25 and the nominal tile 500", halo_in_input_units(25.0, 1.0) == 25.0 and nominal_tile_size(1.0) == 500.0)
+    ok("tiles: a halo of 0 stays 0", halo_in_input_units(0.0, 1.0) == 0.0)
 
-        # the window layout follows the block size and overlap it is given (from the run's settings), not a module constant
-        ok("windows: a 300 m tile is one window at the default block size", len(windows(RunSettings().block_size)) == 1)
-        ok("windows: ... and four at a block size of 150 m", len(windows(RunSettings(block_size=150.0).block_size)) == 4, str(windows(150.0)))
-        import numpy as np
-        x = np.array([0.0, 100.0, 139.0, 141.0, 300.0]); y = np.zeros(5)
-        picked = buffered_indices_for_window(x, y, (0.0, -1.0, 100.0, 1.0), None, None, RunSettings(block_size=150.0, block_overlap=40.0).block_overlap)
-        ok("windows: the buffer around a core is the block overlap", picked.tolist() == [0, 1, 2], str(picked.tolist()))
-    finally:
-        pipeline.configure_run(RunSettings())
+    # the window layout follows the block size and overlap it is given (from the run's settings), not a module constant
+    ok("windows: a 300 m tile is one window at the default block size", len(windows(RunSettings().block_size)) == 1)
+    ok("windows: ... and four at a block size of 150 m", len(windows(RunSettings(block_size=150.0).block_size)) == 4, str(windows(150.0)))
+    import numpy as np
+    x = np.array([0.0, 100.0, 139.0, 141.0, 300.0]); y = np.zeros(5)
+    picked = buffered_indices_for_window(x, y, (0.0, -1.0, 100.0, 1.0), None, None, RunSettings(block_size=150.0, block_overlap=40.0).block_overlap)
+    ok("windows: the buffer around a core is the block overlap", picked.tolist() == [0, 1, 2], str(picked.tolist()))
 
     # a run through cli.main. On a machine with little free RAM the scheduler runs the files in this process, so
     # this checks the settings reach the pipeline; the spawned-worker path is checked below.

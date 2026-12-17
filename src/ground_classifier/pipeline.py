@@ -88,23 +88,8 @@ from .windows import processing_windows
 # Written into every output header so a file shows which version made it.
 GENERATING_SOFTWARE = f"ground-classifier {__version__}"
 
-# The settings of the run (engine, HAG bands, feature codes, neighbour halo,
-# TIN and DTM export, window size and overlap) live in this module global,
-# set in every process by configure_run() because spawned helpers do not
-# inherit it. The default is for a caller that never configures a run.
-RUN_SETTINGS = RunSettings()
-
-
-def configure_run(settings: RunSettings) -> None:
-    """Apply a run's settings to this process. Must be called at the start of
-    every worker process (Windows multiprocessing spawns fresh interpreters
-    that do not inherit the parent's mutated globals) - mirrors the
-    configure_runtime() pattern."""
-    global RUN_SETTINGS
-    RUN_SETTINGS = settings
-
-
 OUTPUT_SUFFIX = "_AdaptiveGround"
+
 
 @dataclass(frozen=True)
 class FileResult:
@@ -130,6 +115,7 @@ STRIP_OUTPUT_EXTRA_DIMENSIONS = ("Distance",)
 def classify_file(
     source: LasFile,
     output_path: Path,
+    settings: RunSettings,
     window_workers: int = 1,
     memory_budget: int | None = None,
     neighbour_caches: tuple[HaloCacheInfo, ...] = (),
@@ -196,7 +182,7 @@ def classify_file(
         input_unit_scale if input_unit_scale is not None
         else US_FEET_TO_METRES
     )
-    halo = halo_in_input_units(RUN_SETTINGS.neighbour_halo_m, unit_scale)
+    halo = halo_in_input_units(settings.neighbour_halo_m, unit_scale)
 
     halo_x_usft, halo_y_usft, halo_z_usft, halo_classification = load_halo_points(
         neighbour_caches, neighbour_bounds, halo
@@ -212,7 +198,7 @@ def classify_file(
             f"Neighbour context: {halo_x_usft.size:,} points from "
             f"{len(neighbour_caches)} adjacent file(s), "
             f"{halo:.3f} native-unit halo "
-            f"({RUN_SETTINGS.neighbour_halo_m:g} m physical)"
+            f"({settings.neighbour_halo_m:g} m physical)"
         )
     else:
         all_x_usft = target_x_usft
@@ -240,11 +226,11 @@ def classify_file(
         del halo_x_usft, halo_y_usft, halo_z_usft
 
     classification_out = classification_in.copy()
-    reset_global = reset_input_class_mask(classification_out, RUN_SETTINGS.feature_codes)
-    classification_out[reset_global] = application_code(RUN_SETTINGS.feature_codes, "unclassified")
+    reset_global = reset_input_class_mask(classification_out, settings.feature_codes)
+    classification_out[reset_global] = application_code(settings.feature_codes, "unclassified")
     hag_out = np.full(x.size, np.nan, dtype=np.float32)
 
-    windows = list(processing_windows(target_x, target_y, RUN_SETTINGS.block_size))
+    windows = list(processing_windows(target_x, target_y, settings.block_size))
     log(
         f"Target points: {target_point_count:,}; context points: "
         f"{x.size - target_point_count:,}; processing window(s): "
@@ -260,7 +246,7 @@ def classify_file(
             safe_parallel_memory_budget(),
         )
     tin_export, dtm_export = file_exports(
-        RUN_SETTINGS, input_path.stem, unit_scale, [core for _, core in windows]
+        settings, input_path.stem, unit_scale, [core for _, core in windows]
     )
     processing_started = time.perf_counter()
     process_file_windows(
@@ -273,7 +259,7 @@ def classify_file(
         hag_out,
         actual_window_workers,
         memory_budget,
-        RUN_SETTINGS,
+        settings,
         (target_bounds[2] * unit_scale, target_bounds[3] * unit_scale),
         target_point_count <= SPARSE_FALLBACK_MAX_BUFFERED_POINTS,
         tin_export,
@@ -314,7 +300,7 @@ def classify_file(
                 classification_out[:target_point_count] == code
             )
         )
-        for code in RUN_SETTINGS.feature_codes.application_codes
+        for code in settings.feature_codes.application_codes
     }
     log(
         "Class counts: "
@@ -335,7 +321,8 @@ def classify_file_worker(
     window_workers: int = 1,
     window_memory_budget: int | None = None,
 ) -> FileResult:
-    """Top-level process target; paths avoid transferring point arrays.
+    """Top-level process target; paths avoid transferring point arrays. The settings are an argument (not module
+    state) because a spawned process does not inherit the parent's globals.
 
     window_workers > 1 runs this file's windows on parallel threads, held to
     window_memory_budget by classify_file's own window scheduler - the same
@@ -343,10 +330,10 @@ def classify_file_worker(
     """
     input_path = Path(input_path_text)
     configure_runtime(f"[{input_path.stem}] ")
-    configure_run(settings)
     return classify_file(
         LasFile.from_file(input_path),
         Path(output_path_text),
+        settings,
         window_workers=max(1, int(window_workers)),
         memory_budget=window_memory_budget,
         neighbour_caches=neighbour_caches,
@@ -461,7 +448,6 @@ def run_batch(
     (scheduler.py). Each file is classified by classify_file, in this process
     or in a helper process (classify_file_worker).
     """
-    configure_run(settings)
     unit_scale = dataset.metres_per_unit
     halo = halo_in_input_units(settings.neighbour_halo_m, unit_scale)
     footprint_of = footprint_function(dataset, halo)
@@ -532,6 +518,7 @@ def run_batch(
             return classify_file(
                 dataset.file(input_path),
                 output_path,
+                settings,
                 window_workers=window_workers,
                 memory_budget=memory_budget,
                 neighbour_caches=target_caches[input_path],

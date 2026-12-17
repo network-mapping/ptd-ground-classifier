@@ -576,7 +576,7 @@
    "Classes: input 13, 2, 3, 4, 5 re-labelled as unclassified 0, ground 2, low_vegetation 3, medium_vegetation 4, high_vegetation 5, noise 7 (see the feature_codes section of the config file).",
    "Engine settings (metres): all defaults (see the engine section of the config file)",
    "Resource guard: 3/8 logical CPU slots; parallel RAM budget 4.0 GB; currently available 12.0 GB",
-   "Preparing 10 m-equivalent neighbouring-tile context from 3 source file(s) with 3 worker(s)...",
+   "Preparing neighbouring-tile context from 3 source file(s) with 3 worker(s)...",
    "Neighbour cache ready: 542 context points.",
    "Parallel plan: 3 file(s) at once, up to 1 window(s) in parallel inside a file; estimated 0.6 GB to 0.6 GB per file (one window) against a 4.0 GB RAM budget and 3 CPU slots.",
    "Finished n0.las in 3.0 minutes.",

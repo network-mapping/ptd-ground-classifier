@@ -148,11 +148,8 @@ def main():
         cli.main(args + ["--output-dir", str(tmp / "out2"), "--export-dtm", str(tmp / "cell_dtm"), "--dtm-cell", "10"])
         ok("cli: --dtm-cell sets the cell size", dtm.read_dtm(tmp / "cell_dtm" / "tile_w01.tif")[2] == 10.0)
         # several windows on threads: each window writes its own raster, with no cell in two of them
-        pipeline.configure_run(RunSettings(block_size=150.0, dtm_export_dir=tmp / "windows"))
-        try:
-            pipeline.classify_file(LasFile.from_file(tmp / "in" / "tile.las"), tmp / "w_out.las", window_workers=2, input_unit_scale=unit_scale)
-        finally:
-            pipeline.configure_run(RunSettings())
+        pipeline.classify_file(LasFile.from_file(tmp / "in" / "tile.las"), tmp / "w_out.las", RunSettings(block_size=150.0, dtm_export_dir=tmp / "windows"),
+                               window_workers=2, input_unit_scale=unit_scale)
         win = sorted((tmp / "windows").glob("tile_w*.tif"))
         ok("windows: one raster per window", [w.name for w in win] == [f"tile_w0{i}.tif" for i in range(1, 5)], str([w.name for w in win]))
         if len(win) == 4:

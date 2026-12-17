@@ -112,12 +112,10 @@ def main():
     ok("arguments: ... and below medium_veg_max it is medium vegetation (4)", (c_medium[building] == 4).mean() > 0.95)
     (c_codes, _, _), _ = quiet(lambda: reclassify.classify_block(x, y, z, cls, dataclasses.replace(default, feature_codes=other_fc)))
     ok("arguments: other feature codes: other output codes (ground 20, high vegetation 50)", (c_codes[flat] == 20).mean() > 0.99 and (c_codes[building] == 50).mean() > 0.95)
-    try:
-        pipeline.configure_run(RunSettings(hag_bands=(9.0, 9.5, 10.0), feature_codes=other_fc, engine=dataclasses.replace(default.engine, ground_band=dataclasses.replace(default.engine.ground_band, width=0.5))))
-        (again, _, _), _ = quiet(lambda: reclassify.classify_block(x, y, z, cls, default))
-    finally:
-        pipeline.configure_run(RunSettings())
-    ok("arguments: the pipeline's own settings make no difference (nothing is read from module state)", np.array_equal(again, classification))
+    ok("arguments: nothing is read from pipeline module state (it has no settings global to read)",
+       not hasattr(pipeline, "RUN_SETTINGS") and not hasattr(pipeline, "configure_run"))
+    (again, _, _), _ = quiet(lambda: reclassify.classify_block(x, y, z, cls, default))
+    ok("arguments: the same arguments give the same result again", np.array_equal(again, classification))
     tight = dataclasses.replace(default, engine=dataclasses.replace(default.engine, ground_band=dataclasses.replace(default.engine.ground_band, width=0.0)))
     (c_tight, _, g_tight), _ = quiet(lambda: reclassify.classify_block(x, y, z, cls, tight))
     ok("arguments: the engine settings are used (ground_band 0 keeps only surface points, so fewer ground points)", int((c_tight == 2).sum()) < int((classification == 2).sum()), f"{int((c_tight == 2).sum()):,} < {int((classification == 2).sum()):,}")
